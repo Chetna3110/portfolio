@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { me, projects, skills } from "./data.js";
 
 // Write your introduction here
-const intro = "I’m a student developer who builds responsive, friendly web apps with the MERN stack, and I’m now exploring Android.";
-
+const intro = "I build full-stack applications and AI-powered solutions, combining thoughtful design with practical engineering to solve real-world problems."
 
 function Clock() {
   const [now, setNow] = useState(new Date());
@@ -53,7 +52,7 @@ export default function App() {
         <section id="about" className="fade">
           <div className="about-text">
             <h2 className="title grad">About</h2>
-            <p>I learn by building. My projects cover civic reporting, lost and found, and AI companionship. I care about clean code and screens that feel easy to use.</p>
+            <p> I'm Chetna, a Computer Science student specializing in AI and Machine Learning, with a strong interest in full-stack development. I enjoy understanding how things work, exploring new technologies and turning ideas into practical solutions. I believe in learning by building, and I care as much about how a product feels to use as how well it works.</p>
           </div>
           <div className="orb"><i /><i /><i /><b>{["build", "design", "learn"].map((w) => <em key={w}>{w}</em>)}</b></div>
         </section>
