@@ -1,7 +1,7 @@
 // Edit your personal details here. Place images in public/.
 export const me = {
   name: 'Chetna',
-  photo: '/me.png', // e.g. '/me.jpg'
+  photo: '/me.jpg', // e.g. '/me.jpg'
   email: 'chetna844126@gmail.com',instagram:'https://www.instagram.com/chaudharyyy__31/', github: 'https://github.com/Chetna3110', linkedin: 'https://www.linkedin.com/in/chetna-bharti-6a9a30297/',
   role: 'AI/ML & Full-Stack Developer',
   intro: 'I’m a B.Tech CSE student specializing in AI/ML, building full-stack applications and exploring intelligent solutions to everyday problems.',
