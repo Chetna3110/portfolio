@@ -176,7 +176,7 @@ export default function App() {
           <div className="modal-box" role="dialog" aria-label="Résumé" onClick={(e) => e.stopPropagation()}>
             <iframe src="/resume.pdf#toolbar=0" title="Résumé preview" />
             <div className="modal-side">
-              <a className="btn" href="/resume.pdf" download="Chetna-Chaudhary-Resume.pdf">Download</a>
+              <a className="btn" href="/resume.pdf" download="Chetna-Bharti-Resume.pdf">Download</a>
               <a className="btn outline" href="/resume.pdf" target="_blank" rel="noreferrer">Full screen</a>
               <button className="btn outline" onClick={() => setResume(false)}>Close</button>
             </div>
