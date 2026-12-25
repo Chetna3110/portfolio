@@ -179,3 +179,28 @@ section { min-height: 0; padding: 110px 0; border-bottom: 1px solid #ffffff17; }
 @media (max-width: 480px) { nav { gap: 12px; padding: 8px 14px; } }
 @media (prefers-reduced-motion: reduce) { .row > div { animation: none; flex-wrap: wrap; width: auto; gap: 10px 0; } }
 @media (prefers-reduced-motion: reduce) { .row span[aria-hidden="true"] { display: none; } }
+
+
+/* slow glows over a faint grid */
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.backdrop::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#ffffff0d 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, #ffffff0d 1px, transparent 1px) 0 0 / 64px 64px; -webkit-mask: radial-gradient(ellipse at top right, #000, transparent 70%); mask: radial-gradient(ellipse at top right, #000, transparent 70%); }
+.backdrop i { position: absolute; width: 45vmax; height: 45vmax; border-radius: 50%; background: radial-gradient(circle, var(--lilac), transparent 65%); opacity: .4; animation: drift 10s ease-in-out infinite alternate; }
+.backdrop i:nth-child(1) { top: -15vmax; left: -10vmax; }
+.backdrop i:nth-child(2) { top: 30%; right: -15vmax; background: radial-gradient(circle, var(--pink), transparent 65%); animation-duration: 13s; animation-delay: -4s; }
+.backdrop i:nth-child(3) { bottom: -20vmax; left: 25%; background: radial-gradient(circle, var(--blue), transparent 65%); animation-duration: 16s; animation-delay: -8s; }
+@keyframes drift { to { transform: translate(22vw, 18vh) scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .backdrop i { animation: none; } }
+
+/* résumé button */
+.btn.outline { margin-left: 12px; background: transparent; color: var(--ink); border: 1px solid var(--lilac); padding: 9px 27px; }
+.btn.outline:hover { background: #b79ced33; }
+@media (max-width: 760px) { header .btn { margin: 14px 8px 0 0; } }
+
+/* résumé preview */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: #0b0418cc; backdrop-filter: blur(6px); animation: fadein .3s; }
+.modal-box { display: grid; grid-template-columns: 1fr auto; gap: 18px; width: min(940px, 100%); height: 90vh; padding: 18px; border-radius: 20px; background: #2b1747; border: 1px solid #ffffff22; }
+.modal iframe { width: 100%; height: 100%; border: 0; border-radius: 10px; background: #fff; }
+.modal-side { display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.modal-side .btn { margin: 0; }
+@keyframes fadein { from { opacity: 0; } }
+@media (max-width: 700px) { .modal-box { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } .modal-side { flex-flow: row wrap; justify-content: center; } }

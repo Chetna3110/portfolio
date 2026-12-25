@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { me, projects, skills } from "./data.js";
 
 // Write your introduction here
-const intro = "I build full-stack applications and AI-powered solutions, combining thoughtful design with practical engineering to solve real-world problems."
+const intro = "I build full-stack applications and AI-powered solutions, combining thoughtful design with practical engineering to solve real-world problems.";
+
 
 function Clock() {
   const [now, setNow] = useState(new Date());
@@ -14,6 +15,12 @@ function Clock() {
 }
 
 export default function App() {
+  const [resume, setResume] = useState(false);
+  useEffect(() => {
+    const close = (e) => e.key === "Escape" && setResume(false);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
   useEffect(() => {
     const seen = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("show")),
@@ -32,6 +39,8 @@ export default function App() {
 
   return (
     <>
+      <div className="backdrop" aria-hidden="true"><i /><i /><i /></div>
+
       <nav>
         {["home", "about", "skills", "work", "contact"].map((id) => <a key={id} href={`#${id}`}>{id}</a>)}
       </nav>
@@ -42,6 +51,7 @@ export default function App() {
           <h2 className="grad">Full-Stack Developer.</h2>
           <p>{intro}</p>
           <a className="btn" href="#contact">Contact</a>
+          <button className="btn outline" onClick={() => setResume(true)}>Résumé</button>
         </div>
         <div className="portrait">
           {me.photo ? <img src={me.photo} alt={me.name} /> : <span>{me.name[0]}</span>}
@@ -52,7 +62,7 @@ export default function App() {
         <section id="about" className="fade">
           <div className="about-text">
             <h2 className="title grad">About</h2>
-            <p> I'm Chetna, a Computer Science student specializing in AI and Machine Learning, with a strong interest in full-stack development. I enjoy understanding how things work, exploring new technologies and turning ideas into practical solutions. I believe in learning by building, and I care as much about how a product feels to use as how well it works.</p>
+            <p>I'm Chetna, a Computer Science student specializing in AI and Machine Learning, with a strong interest in full-stack development. I enjoy understanding how things work, exploring new technologies and turning ideas into practical solutions. I believe in learning by building, and I care as much about how a product feels to use as how well it works.</p>
           </div>
           <div className="orb"><i /><i /><i /><b>{["build", "design", "learn"].map((w) => <em key={w}>{w}</em>)}</b></div>
         </section>
@@ -137,6 +147,19 @@ export default function App() {
           <p>© {new Date().getFullYear()} All rights reserved.</p>
         </div>
       </footer>
+
+      {resume && (
+        <div className="modal" onClick={() => setResume(false)}>
+          <div className="modal-box" role="dialog" aria-label="Résumé" onClick={(e) => e.stopPropagation()}>
+            <iframe src="/resume.pdf#toolbar=0" title="Résumé preview" />
+            <div className="modal-side">
+              <a className="btn" href="/resume.pdf" download="Chetna-Chaudhary-Resume.pdf">Download</a>
+              <a className="btn outline" href="/resume.pdf" target="_blank" rel="noreferrer">Full screen</a>
+              <button className="btn outline" onClick={() => setResume(false)}>Close</button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
