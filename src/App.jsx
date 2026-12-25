@@ -1,13 +1,18 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { me, projects, skills } from "./data.js";
 
 // Write your introduction here
 const intro = "I’m a student developer who builds responsive, friendly web apps with the MERN stack, and I’m now exploring Android.";
 
-const socials = [["GitHub", me.github], ["LinkedIn", me.linkedin]].filter(([, url]) => url);
 
-// drops group headings, if skills are grouped
-const names = skills.flatMap((g) => (Array.isArray(g) ? g.flat(Infinity).slice(1) : [g]));
+function Clock() {
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return <span>{now.toLocaleTimeString("en-US", { timeZone: "Asia/Kolkata" })}, IST</span>;
+}
 
 export default function App() {
   useEffect(() => {
@@ -29,7 +34,7 @@ export default function App() {
   return (
     <>
       <nav>
-        {["home", "about", "work", "contact"].map((id) => <a key={id} href={`#${id}`}>{id}</a>)}
+        {["home", "about", "skills", "work", "contact"].map((id) => <a key={id} href={`#${id}`}>{id}</a>)}
       </nav>
 
       <header id="home">
@@ -51,11 +56,24 @@ export default function App() {
             <p>I learn by building. My projects cover civic reporting, lost and found, and AI companionship. I care about clean code and screens that feel easy to use.</p>
           </div>
           <div className="orb"><i /><i /><i /><b>{["build", "design", "learn"].map((w) => <em key={w}>{w}</em>)}</b></div>
-          <div className="strip">
-            <div>
-              {[...names, ...names, ...names, ...names].map((x, i) => <span key={i} aria-hidden={i >= names.length}>{x}</span>)}
-            </div>
-          </div>
+        </section>
+
+        <section id="skills" className="fade">
+          <h2 className="title">Build <span>•</span> Design <span>•</span> Learn</h2>
+          {skills.map((group, row) => {
+            const [label, ...items] = [group].flat(Infinity);
+            const list = items.length ? items : [label];
+            // repeat short rows so they fill a wide screen
+            const half = Array(Math.ceil(12 / list.length)).fill(list).flat();
+            return (
+              <div key={row}>
+                {items.length > 0 && <small className="label">{label}</small>}
+                <div className={row % 2 ? "row reverse" : "row"}>
+                  <div>{[...half, ...half].map((x, n) => <span key={n} aria-hidden={n >= list.length}>{x}</span>)}</div>
+                </div>
+              </div>
+            );
+          })}
         </section>
 
         <section id="work">
@@ -104,8 +122,21 @@ export default function App() {
       </main>
 
       <footer>
-        <span>{new Date().getFullYear()} · {me.name}</span>
-        <div>{socials.map(([l, u]) => <a key={l} href={u}>{l}</a>)}</div>
+        <div>
+          <h4>Menu</h4>
+          {["home", "about", "skills", "work", "contact"].map((id) => <a key={id} href={`#${id}`}>{id}</a>)}
+        </div>
+        <div>
+          <h4>Socials</h4>
+          {[["LinkedIn", me.linkedin], ["GitHub", me.github], ["Instagram", me.instagram], ["Twitter", me.twitter]]
+            .filter(([, url]) => url)
+            .map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}
+        </div>
+        <div className="time">
+          <small>LOCAL TIME</small>
+          <Clock />
+          <p>© {new Date().getFullYear()} All rights reserved.</p>
+        </div>
       </footer>
     </>
   );
