@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { me, projects, skills } from "./data.js";
+import { experience, certifications } from "./journey.js";
 
 // Write your introduction here
 const intro = "I build full-stack applications and AI-powered solutions, combining thoughtful design with practical engineering to solve real-world problems.";
@@ -42,7 +43,7 @@ export default function App() {
       <div className="backdrop" aria-hidden="true"><i /><i /><i /></div>
 
       <nav>
-        {["home", "about", "skills", "work", "contact"].map((id) => <a key={id} href={`#${id}`}>{id}</a>)}
+        {["home", "about", "skills", "journey", "work", "contact"].map((id) => <a key={id} href={`#${id}`}>{id}</a>)}
       </nav>
 
       <header id="home">
@@ -83,6 +84,28 @@ export default function App() {
               </div>
             );
           })}
+        </section>
+
+        <section id="journey" className="fade">
+          <h2 className="title grad">My Journey</h2>
+          <div className="journey">
+            {[["Experience & Education", experience], ["Certifications", certifications]].map(([heading, list]) => (
+              <div key={heading}>
+                <h3>{heading}</h3>
+                <ol>
+                  {list.map((x, n) => (
+                    <li key={n}>
+                      <small>{x.date}</small>
+                      <h4>{x.title}</h4>
+                      <p>{x.place}</p>
+                      {x.desc && <p>{x.desc}</p>}
+                      {x.url && <a href={x.url} target="_blank" rel="noreferrer">View certificate ↗</a>}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section id="work">
@@ -133,7 +156,7 @@ export default function App() {
       <footer>
         <div>
           <h4>Menu</h4>
-          {["home", "about", "skills", "work", "contact"].map((id) => <a key={id} href={`#${id}`}>{id}</a>)}
+          {["home", "about", "skills", "journey", "work", "contact"].map((id) => <a key={id} href={`#${id}`}>{id}</a>)}
         </div>
         <div>
           <h4>Socials</h4>

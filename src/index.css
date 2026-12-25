@@ -204,3 +204,19 @@ section { min-height: 0; padding: 110px 0; border-bottom: 1px solid #ffffff17; }
 .modal-side .btn { margin: 0; }
 @keyframes fadein { from { opacity: 0; } }
 @media (max-width: 700px) { .modal-box { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } .modal-side { flex-flow: row wrap; justify-content: center; } }
+
+/* journey timeline */
+.journey { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; }
+.journey h3 { color: var(--blue); margin-bottom: 28px; }
+.journey ol { list-style: none; padding: 0; border-left: 2px solid #b79ced55; }
+.journey li { position: relative; margin: 0 0 36px; padding: 0 0 0 28px; background: none; border-radius: 0; font-size: inherit; }
+.journey li:hover { background: none; translate: none; }
+.journey li::before { content: ""; position: absolute; left: -8px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 14px var(--pink); }
+.journey small { color: var(--lilac); }
+.journey h4 { font-size: 22px; font-weight: 600; }
+@media (max-width: 760px) { .journey { grid-template-columns: 1fr; gap: 20px; } nav { gap: 12px; } }
+@media (max-width: 480px) { nav { gap: 9px; padding: 8px 12px; } nav a { font-size: 11px; } }
+
+/* plain background: no glows */
+.backdrop i { display: none; }
+body { background: var(--bg); }
