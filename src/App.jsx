@@ -15,6 +15,26 @@ function Clock() {
   return <span>{now.toLocaleTimeString("en-US", { timeZone: "Asia/Kolkata" })}, IST</span>;
 }
 
+function Slides({ title, images }) {
+  const [at, setAt] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    const timer = setTimeout(() => setAt((at + 1) % images.length), 3500);
+    return () => clearTimeout(timer);
+  }, [at, paused, images.length]);
+  return (
+    <div className="shot slides" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      {images.map((src, i) => (
+        <img key={src} src={src} alt={`${title} screen ${i + 1}`} className={i === at ? "on" : ""} onClick={() => setAt((at + 1) % images.length)} />
+      ))}
+      <div className="dots">
+        {images.map((src, i) => <button key={src} className={i === at ? "on" : ""} aria-label={`Show image ${i + 1}`} onClick={() => setAt(i)} />)}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [resume, setResume] = useState(false);
   useEffect(() => {
@@ -122,7 +142,9 @@ export default function App() {
                 <span>{p.tech}</span>
                 {p.url && <a href={p.url} target="_blank" rel="noreferrer">Visit project ↗</a>}
               </div>
-              {p.images ? (
+              {p.slides ? (
+                <Slides title={p.title} images={p.slides} />
+              ) : p.images ? (
                 <div className="shot cards">
                   {p.images.map((src, i) => <img key={src} src={src} alt={`${p.title} screen ${i + 1}`} />)}
                 </div>

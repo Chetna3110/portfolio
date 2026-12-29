@@ -220,3 +220,11 @@ section { min-height: 0; padding: 110px 0; border-bottom: 1px solid #ffffff17; }
 /* plain background: no glows */
 .backdrop i { display: none; }
 body { background: var(--bg); }
+
+/* slideshow for webpage screenshots */
+.shot.slides { position: relative; }
+.slides img { position: absolute; inset: 0; opacity: 0; pointer-events: none; cursor: pointer; transition: opacity .8s ease; }
+.slides img.on { opacity: 1; pointer-events: auto; }
+.dots { position: absolute; bottom: 10px; left: 50%; translate: -50% 0; z-index: 2; display: flex; gap: 8px; padding: 6px 10px; border-radius: 99px; background: #160a2bcc; }
+.dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 99px; background: #ffffff66; cursor: pointer; transition: width .3s; }
+.dots button.on { width: 24px; background: var(--pink); }
